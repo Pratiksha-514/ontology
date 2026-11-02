@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://contextai.org/ontology#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://contextai.org/ontology#QuietEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#AmbientPreference"/>
+    <rdfs:label>Quiet Environment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#CultFitWagholi">
+    <rdf:type rdf:resource="http://contextai.org/ontology#FitnessFacility"/>
+    <hasName>Cult.fit Wagholi (Fitness &amp; Gym)</hasName>
+    <hasDescription>Premier fitness and gym center near JSPM campus featuring strength training, cardio arena, CrossFit, and group workout sessions.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Wagholi"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActFitness"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActRelax"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefLively"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefMediumBudget"/>
+    <openingHour>06:00</openingHour>
+    <closingHour>22:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.7</rating>
+    <hasNoiseLevel>Lively</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActFitness">
+    <rdf:type rdf:resource="http://contextai.org/ontology#FitnessActivity"/>
+    <hasName>Gym &amp; Fitness Workout</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#Preference"/>
+    <rdfs:label>has preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#LifelineHospitalWagholi">
+    <rdf:type rdf:resource="http://contextai.org/ontology#MedicalFacility"/>
+    <hasName>Lifeline Multispeciality Hospital</hasName>
+    <hasDescription>Full-service multispeciality hospital near Wagholi campus with 24/7 emergency, orthopedics, spine care, and general medicine.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Wagholi"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActHealthcare"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefMediumBudget"/>
+    <openingHour>00:00</openingHour>
+    <closingHour>23:59</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.7</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#openingHour">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#InnovationLab">
+    <rdf:type rdf:resource="http://contextai.org/ontology#WorkspaceFacility"/>
+    <hasName>AI &amp; Robotics Innovation Center</hasName>
+    <hasDescription>Advanced computing facility with GPU servers, collaboration zones, and hardware benches for project work.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActCoding"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActMeeting"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActStudy"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>00:00</openingHour>
+    <closingHour>23:59</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.9</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#JSPMSportsComplex">
+    <rdf:type rdf:resource="http://contextai.org/ontology#FitnessFacility"/>
+    <hasName>JSPM Campus Gymnasium &amp; Sports Arena</hasName>
+    <hasDescription>Fully equipped on-campus collegiate gym offering weightlifting stations, resistance trainers, and cardio equipment. Free for students.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActFitness"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefLively"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>06:00</openingHour>
+    <closingHour>21:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.6</rating>
+    <hasNoiseLevel>Moderate</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#BawarchiSpices">
+    <rdf:type rdf:resource="http://contextai.org/ontology#DiningFacility"/>
+    <hasName>Bawarchi Pure Veg Dining</hasName>
+    <hasDescription>Authentic vegetarian thali restaurant famous for fresh Maharashtrian and North Indian fare.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Kothrud"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActDining"/>
+    <servesCuisine rdf:resource="http://contextai.org/ontology#PrefVegetarian"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefLively"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefMediumBudget"/>
+    <openingHour>11:00</openingHour>
+    <closingHour>23:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.5</rating>
+    <hasNoiseLevel>Moderate</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#AcademicFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:label>Academic Facility / Library / Lab</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Preference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Context"/>
+    <rdfs:label>Preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#CentralLibrary">
+    <rdf:type rdf:resource="http://contextai.org/ontology#AcademicFacility"/>
+    <hasName>Central University Library</hasName>
+    <hasDescription>Silent study hall with academic repositories, individual study carrels, and fast internet.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActStudy"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActCoding"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>08:00</openingHour>
+    <closingHour>22:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.8</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#CampusBistro">
+    <rdf:type rdf:resource="http://contextai.org/ontology#DiningFacility"/>
+    <hasName>Campus Food Plaza &amp; Bistro</hasName>
+    <hasDescription>Energetic campus dining center offering vegetarian and multi-cuisine meals for students on the go.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActDining"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActMeeting"/>
+    <servesCuisine rdf:resource="http://contextai.org/ontology#PrefVegetarian"/>
+    <servesCuisine rdf:resource="http://contextai.org/ontology#PrefNonVeg"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefLively"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>07:30</openingHour>
+    <closingHour>22:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.2</rating>
+    <hasNoiseLevel>High</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#CampusArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Location"/>
+    <rdfs:label>Campus or Neighborhood Area</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasAmbientType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#AmbientPreference"/>
+    <rdfs:label>has ambient type</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasNoiseLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#DiningFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:label>Dining Facility / Restaurant / Café</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Location">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Context"/>
+    <rdfs:label>Location</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasAmbientPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://contextai.org/ontology#hasPreference"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#AmbientPreference"/>
+    <rdfs:label>has ambient preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Kothrud">
+    <rdf:type rdf:resource="http://contextai.org/ontology#CampusArea"/>
+    <hasName>Kothrud</hasName>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Pune"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#StudyActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Studying / Exam Prep</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#HealthcareActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Healthcare &amp; Medical Assistance</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#servesCuisine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#DiningFacility"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#DietaryPreference"/>
+    <rdfs:label>serves cuisine</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefMediumBudget">
+    <rdf:type rdf:resource="http://contextai.org/ontology#MediumBudget"/>
+    <hasName>Moderate Budget</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#rating">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#FacilityEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Facility Entity</rdfs:label>
+    <rdfs:comment>Any physical or virtual service, café, library, or hub that satisfies contextual needs.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#NonVegetarianDiet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#DietaryPreference"/>
+    <rdfs:label>Non-Vegetarian Diet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#StudentUser">
+    <rdf:type rdf:resource="http://contextai.org/ontology#User"/>
+    <hasName>Pratiksha Mule</hasName>
+    <currentLocation rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <hasDietaryPreference rdf:resource="http://contextai.org/ontology#PrefVegetarian"/>
+    <hasBudgetPreference rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <hasAmbientPreference rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <currentlyEngagedIn rdf:resource="http://contextai.org/ontology#ActStudy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#Location"/>
+    <rdfs:label>located in</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#LivelyEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#AmbientPreference"/>
+    <rdfs:label>Lively Environment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#TechHavenCoworking">
+    <rdf:type rdf:resource="http://contextai.org/ontology#WorkspaceFacility"/>
+    <hasName>TechHaven Collaborative Hub</hasName>
+    <hasDescription>Professional co-working space offering private booths, meeting pods, and ergonomic setups.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Hinjawadi"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActCoding"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActMeeting"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefMediumBudget"/>
+    <openingHour>09:00</openingHour>
+    <closingHour>21:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.7</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#FitnessActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Gym &amp; Fitness Training</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#VegetarianDiet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#DietaryPreference"/>
+    <rdfs:label>Vegetarian Diet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#LowBudget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#BudgetPreference"/>
+    <rdfs:label>Low Budget / Budget Friendly</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#DiningActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Dining / Eating</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#JSPMCampus">
+    <rdf:type rdf:resource="http://contextai.org/ontology#CampusArea"/>
+    <hasName>JSPM University Campus</hasName>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Wagholi"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#HighBudget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#BudgetPreference"/>
+    <rdfs:label>High Budget / Premium</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#DietaryPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Preference"/>
+    <rdfs:label>Dietary Preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#GreenLeafCafe">
+    <rdf:type rdf:resource="http://contextai.org/ontology#DiningFacility"/>
+    <hasName>Green Leaf Eco Café</hasName>
+    <hasDescription>Serene garden café serving pure vegetarian healthy bowls, sandwiches, and artisanal tea.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Wagholi"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActDining"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActStudy"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActRelax"/>
+    <servesCuisine rdf:resource="http://contextai.org/ontology#PrefVegetarian"/>
+    <servesCuisine rdf:resource="http://contextai.org/ontology#PrefVegan"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>08:30</openingHour>
+    <closingHour>21:30</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.6</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#MediumBudget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#BudgetPreference"/>
+    <rdfs:label>Medium Budget</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#User">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>User</rdfs:label>
+    <rdfs:comment>Represents an active user interacting with the AI system.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#RelaxationActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Relaxation / Leisure</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasWifi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#CodingActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Coding / Project Work</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefNonVeg">
+    <rdf:type rdf:resource="http://contextai.org/ontology#NonVegetarianDiet"/>
+    <hasName>Non-Vegetarian</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#contextuallyRecommended">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:label>contextually recommended for</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Pune">
+    <rdf:type rdf:resource="http://contextai.org/ontology#City"/>
+    <hasName>Pune</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#GoldGymKothrud">
+    <rdf:type rdf:resource="http://contextai.org/ontology#FitnessFacility"/>
+    <hasName>Gold's Gym Kothrud</hasName>
+    <hasDescription>World-class fitness center with extensive bodybuilding equipment, cardio deck, certified personal coaches, and steam rooms.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Kothrud"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActFitness"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefLively"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefHighBudget"/>
+    <openingHour>05:30</openingHour>
+    <closingHour>22:30</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.8</rating>
+    <hasNoiseLevel>Lively</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Wagholi">
+    <rdf:type rdf:resource="http://contextai.org/ontology#CampusArea"/>
+    <hasName>Wagholi</hasName>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Pune"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasBudgetPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://contextai.org/ontology#hasPreference"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#BudgetPreference"/>
+    <rdfs:label>has budget preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Context">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Context</rdfs:label>
+    <rdfs:comment>Superclass for all contextual conditions.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Hinjawadi">
+    <rdf:type rdf:resource="http://contextai.org/ontology#CampusArea"/>
+    <hasName>Hinjawadi IT Park</hasName>
+    <locatedIn rdf:resource="http://contextai.org/ontology#Pune"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#WorkspaceFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:label>Workspace / Innovation Hub</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasDietaryPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://contextai.org/ontology#hasPreference"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#DietaryPreference"/>
+    <rdfs:label>has dietary preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Activity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Context"/>
+    <rdfs:label>Activity Intent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefVegetarian">
+    <rdf:type rdf:resource="http://contextai.org/ontology#VegetarianDiet"/>
+    <hasName>Vegetarian</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#compatibleWithUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:label>compatible with user</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#suitableFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>suitable for</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefHighBudget">
+    <rdf:type rdf:resource="http://contextai.org/ontology#HighBudget"/>
+    <hasName>Premium Budget</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActCoding">
+    <rdf:type rdf:resource="http://contextai.org/ontology#CodingActivity"/>
+    <hasName>Software Development &amp; Coding</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label>ContextAI Intelligent Context-Aware Ontology</rdfs:label>
+    <rdfs:comment>Ontology defining User, Context, Preferences, Locations, Activities, and Entities with OWL-RL inference capabilities.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#JSPMHealthCenter">
+    <rdf:type rdf:resource="http://contextai.org/ontology#MedicalFacility"/>
+    <hasName>JSPM Campus Health &amp; Wellness Center</hasName>
+    <hasDescription>On-campus medical clinic providing doctor consultations, first-aid, physiotherapy for posture/backpain, and emergency care. Free for students.</hasDescription>
+    <locatedIn rdf:resource="http://contextai.org/ontology#JSPMCampus"/>
+    <suitableFor rdf:resource="http://contextai.org/ontology#ActHealthcare"/>
+    <hasAmbientType rdf:resource="http://contextai.org/ontology#PrefQuiet"/>
+    <hasCostLevel rdf:resource="http://contextai.org/ontology#PrefLowBudget"/>
+    <openingHour>08:00</openingHour>
+    <closingHour>20:00</closingHour>
+    <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.8</rating>
+    <hasNoiseLevel>Low</hasNoiseLevel>
+    <hasWifi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasWifi>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#VeganDiet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#DietaryPreference"/>
+    <rdfs:label>Vegan Diet</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasCostLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#BudgetPreference"/>
+    <rdfs:label>has cost level</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#hasDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#currentlyEngagedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>currently engaged in</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#AmbientPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Preference"/>
+    <rdfs:label>Ambient Environment Preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActDining">
+    <rdf:type rdf:resource="http://contextai.org/ontology#DiningActivity"/>
+    <hasName>Food &amp; Dining</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#BudgetPreference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Preference"/>
+    <rdfs:label>Budget Preference</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#City">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Location"/>
+    <rdfs:label>City</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#MeetingActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Activity"/>
+    <rdfs:label>Group Discussion / Meeting</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefVegan">
+    <rdf:type rdf:resource="http://contextai.org/ontology#VeganDiet"/>
+    <hasName>Vegan</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#closingHour">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefQuiet">
+    <rdf:type rdf:resource="http://contextai.org/ontology#QuietEnvironment"/>
+    <hasName>Quiet and Silent</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#currentLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://contextai.org/ontology#User"/>
+    <rdfs:range rdf:resource="http://contextai.org/ontology#Location"/>
+    <rdfs:label>current location</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#FitnessFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:label>Fitness Center / Gymnasium / Sports Arena</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#MedicalFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#FacilityEntity"/>
+    <rdfs:label>Hospital / Medical Clinic / Health Center</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActHealthcare">
+    <rdf:type rdf:resource="http://contextai.org/ontology#HealthcareActivity"/>
+    <hasName>Healthcare &amp; Medical Consultation</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActStudy">
+    <rdf:type rdf:resource="http://contextai.org/ontology#StudyActivity"/>
+    <hasName>Self Study / Research</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActMeeting">
+    <rdf:type rdf:resource="http://contextai.org/ontology#MeetingActivity"/>
+    <hasName>Group Collaboration &amp; Meeting</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefLively">
+    <rdf:type rdf:resource="http://contextai.org/ontology#LivelyEnvironment"/>
+    <hasName>Lively and Social</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#Zone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://contextai.org/ontology#Location"/>
+    <rdfs:label>Specific Zone or Floor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#PrefLowBudget">
+    <rdf:type rdf:resource="http://contextai.org/ontology#LowBudget"/>
+    <hasName>Low Budget / Affordable</hasName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://contextai.org/ontology#ActRelax">
+    <rdf:type rdf:resource="http://contextai.org/ontology#RelaxationActivity"/>
+    <hasName>Break &amp; Relaxation</hasName>
+  </rdf:Description>
+</rdf:RDF>

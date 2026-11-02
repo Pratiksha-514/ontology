@@ -1,0 +1,61 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import '@xyflow/react/dist/style.css';
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom Scrollbars for light theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* React Flow light styling */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__node {
+  border-radius: 14px;
+}
+
+.react-flow__handle {
+  width: 9px;
+  height: 9px;
+  background: #4f46e5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.react-flow__edge-path {
+  stroke-width: 2.2;
+}
+
+.react-flow__edge-text {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #334155 !important;
+}
+
+.react-flow__edge-textbg {
+  fill: #ffffff !important;
+  rx: 4px;
+  ry: 4px;
+  stroke: #cbd5e1;
+  stroke-width: 1px;
+}

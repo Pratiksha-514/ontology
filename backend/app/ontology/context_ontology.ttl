@@ -1,0 +1,435 @@
+@prefix : <http://contextai.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://contextai.org/ontology> a owl:Ontology ;
+    rdfs:label "ContextAI Intelligent Context-Aware Ontology" ;
+    rdfs:comment "Ontology defining User, Context, Preferences, Locations, Activities, and Entities with OWL-RL inference capabilities." .
+
+#################################################################
+#    Classes
+#################################################################
+
+:User a owl:Class ;
+    rdfs:label "User" ;
+    rdfs:comment "Represents an active user interacting with the AI system." .
+
+:Context a owl:Class ;
+    rdfs:label "Context" ;
+    rdfs:comment "Superclass for all contextual conditions." .
+
+:Preference a owl:Class ;
+    rdfs:subClassOf :Context ;
+    rdfs:label "Preference" .
+
+:DietaryPreference a owl:Class ;
+    rdfs:subClassOf :Preference ;
+    rdfs:label "Dietary Preference" .
+
+:VegetarianDiet a owl:Class ;
+    rdfs:subClassOf :DietaryPreference ;
+    rdfs:label "Vegetarian Diet" .
+
+:VeganDiet a owl:Class ;
+    rdfs:subClassOf :DietaryPreference ;
+    rdfs:label "Vegan Diet" .
+
+:NonVegetarianDiet a owl:Class ;
+    rdfs:subClassOf :DietaryPreference ;
+    rdfs:label "Non-Vegetarian Diet" .
+
+:BudgetPreference a owl:Class ;
+    rdfs:subClassOf :Preference ;
+    rdfs:label "Budget Preference" .
+
+:LowBudget a owl:Class ;
+    rdfs:subClassOf :BudgetPreference ;
+    rdfs:label "Low Budget / Budget Friendly" .
+
+:MediumBudget a owl:Class ;
+    rdfs:subClassOf :BudgetPreference ;
+    rdfs:label "Medium Budget" .
+
+:HighBudget a owl:Class ;
+    rdfs:subClassOf :BudgetPreference ;
+    rdfs:label "High Budget / Premium" .
+
+:AmbientPreference a owl:Class ;
+    rdfs:subClassOf :Preference ;
+    rdfs:label "Ambient Environment Preference" .
+
+:QuietEnvironment a owl:Class ;
+    rdfs:subClassOf :AmbientPreference ;
+    rdfs:label "Quiet Environment" .
+
+:LivelyEnvironment a owl:Class ;
+    rdfs:subClassOf :AmbientPreference ;
+    rdfs:label "Lively Environment" .
+
+:Location a owl:Class ;
+    rdfs:subClassOf :Context ;
+    rdfs:label "Location" .
+
+:City a owl:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "City" .
+
+:CampusArea a owl:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "Campus or Neighborhood Area" .
+
+:Zone a owl:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "Specific Zone or Floor" .
+
+:Activity a owl:Class ;
+    rdfs:subClassOf :Context ;
+    rdfs:label "Activity Intent" .
+
+:StudyActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Studying / Exam Prep" .
+
+:CodingActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Coding / Project Work" .
+
+:DiningActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Dining / Eating" .
+
+:RelaxationActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Relaxation / Leisure" .
+
+:FitnessActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Gym & Fitness Training" .
+
+:HealthcareActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Healthcare & Medical Assistance" .
+
+:MeetingActivity a owl:Class ;
+    rdfs:subClassOf :Activity ;
+    rdfs:label "Group Discussion / Meeting" .
+
+:FacilityEntity a owl:Class ;
+    rdfs:label "Facility Entity" ;
+    rdfs:comment "Any physical or virtual service, café, library, or hub that satisfies contextual needs." .
+
+:DiningFacility a owl:Class ;
+    rdfs:subClassOf :FacilityEntity ;
+    rdfs:label "Dining Facility / Restaurant / Café" .
+
+:AcademicFacility a owl:Class ;
+    rdfs:subClassOf :FacilityEntity ;
+    rdfs:label "Academic Facility / Library / Lab" .
+
+:WorkspaceFacility a owl:Class ;
+    rdfs:subClassOf :FacilityEntity ;
+    rdfs:label "Workspace / Innovation Hub" .
+
+:FitnessFacility a owl:Class ;
+    rdfs:subClassOf :FacilityEntity ;
+    rdfs:label "Fitness Center / Gymnasium / Sports Arena" .
+
+:MedicalFacility a owl:Class ;
+    rdfs:subClassOf :FacilityEntity ;
+    rdfs:label "Hospital / Medical Clinic / Health Center" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:hasPreference a owl:ObjectProperty ;
+    rdfs:domain :User ;
+    rdfs:range :Preference ;
+    rdfs:label "has preference" .
+
+:hasDietaryPreference a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasPreference ;
+    rdfs:domain :User ;
+    rdfs:range :DietaryPreference ;
+    rdfs:label "has dietary preference" .
+
+:hasBudgetPreference a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasPreference ;
+    rdfs:domain :User ;
+    rdfs:range :BudgetPreference ;
+    rdfs:label "has budget preference" .
+
+:hasAmbientPreference a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasPreference ;
+    rdfs:domain :User ;
+    rdfs:range :AmbientPreference ;
+    rdfs:label "has ambient preference" .
+
+:locatedIn a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Location ;
+    rdfs:label "located in" .
+
+:servesCuisine a owl:ObjectProperty ;
+    rdfs:domain :DiningFacility ;
+    rdfs:range :DietaryPreference ;
+    rdfs:label "serves cuisine" .
+
+:suitableFor a owl:ObjectProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range :Activity ;
+    rdfs:label "suitable for" .
+
+:hasAmbientType a owl:ObjectProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range :AmbientPreference ;
+    rdfs:label "has ambient type" .
+
+:hasCostLevel a owl:ObjectProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range :BudgetPreference ;
+    rdfs:label "has cost level" .
+
+:currentlyEngagedIn a owl:ObjectProperty ;
+    rdfs:domain :User ;
+    rdfs:range :Activity ;
+    rdfs:label "currently engaged in" .
+
+:currentLocation a owl:ObjectProperty ;
+    rdfs:domain :User ;
+    rdfs:range :Location ;
+    rdfs:label "current location" .
+
+# Inferred Properties (OWL-RL reasoning will deduce these)
+:compatibleWithUser a owl:ObjectProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range :User ;
+    rdfs:label "compatible with user" .
+
+:contextuallyRecommended a owl:ObjectProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range :User ;
+    rdfs:label "contextually recommended for" .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:hasName a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+:hasDescription a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:string .
+
+:openingHour a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:string .
+
+:closingHour a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:string .
+
+:rating a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:float .
+
+:hasNoiseLevel a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:string .
+
+:hasWifi a owl:DatatypeProperty ;
+    rdfs:domain :FacilityEntity ;
+    rdfs:range xsd:boolean .
+
+#################################################################
+#    Individuals (Knowledge Graph Data)
+#################################################################
+
+# Locations
+:Pune a :City ; :hasName "Pune" .
+:Wagholi a :CampusArea ; :hasName "Wagholi" ; :locatedIn :Pune .
+:JSPMCampus a :CampusArea ; :hasName "JSPM University Campus" ; :locatedIn :Wagholi .
+:Kothrud a :CampusArea ; :hasName "Kothrud" ; :locatedIn :Pune .
+:Hinjawadi a :CampusArea ; :hasName "Hinjawadi IT Park" ; :locatedIn :Pune .
+
+# Preference instances
+:PrefVegetarian a :VegetarianDiet ; :hasName "Vegetarian" .
+:PrefVegan a :VeganDiet ; :hasName "Vegan" .
+:PrefNonVeg a :NonVegetarianDiet ; :hasName "Non-Vegetarian" .
+
+:PrefLowBudget a :LowBudget ; :hasName "Low Budget / Affordable" .
+:PrefMediumBudget a :MediumBudget ; :hasName "Moderate Budget" .
+:PrefHighBudget a :HighBudget ; :hasName "Premium Budget" .
+
+:PrefQuiet a :QuietEnvironment ; :hasName "Quiet and Silent" .
+:PrefLively a :LivelyEnvironment ; :hasName "Lively and Social" .
+
+# Activities
+:ActStudy a :StudyActivity ; :hasName "Self Study / Research" .
+:ActCoding a :CodingActivity ; :hasName "Software Development & Coding" .
+:ActDining a :DiningActivity ; :hasName "Food & Dining" .
+:ActMeeting a :MeetingActivity ; :hasName "Group Collaboration & Meeting" .
+:ActRelax a :RelaxationActivity ; :hasName "Break & Relaxation" .
+:ActFitness a :FitnessActivity ; :hasName "Gym & Fitness Workout" .
+:ActHealthcare a :HealthcareActivity ; :hasName "Healthcare & Medical Consultation" .
+
+# User 1 (Default Profile: Pratiksha - Final Year Student)
+:StudentUser a :User ;
+    :hasName "Pratiksha Mule" ;
+    :currentLocation :JSPMCampus ;
+    :hasDietaryPreference :PrefVegetarian ;
+    :hasBudgetPreference :PrefLowBudget ;
+    :hasAmbientPreference :PrefQuiet ;
+    :currentlyEngagedIn :ActStudy .
+
+# Facilities / Entities
+:CentralLibrary a :AcademicFacility ;
+    :hasName "Central University Library" ;
+    :hasDescription "Silent study hall with academic repositories, individual study carrels, and fast internet." ;
+    :locatedIn :JSPMCampus ;
+    :suitableFor :ActStudy, :ActCoding ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "08:00" ;
+    :closingHour "22:00" ;
+    :rating "4.8"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
+:InnovationLab a :WorkspaceFacility ;
+    :hasName "AI & Robotics Innovation Center" ;
+    :hasDescription "Advanced computing facility with GPU servers, collaboration zones, and hardware benches for project work." ;
+    :locatedIn :JSPMCampus ;
+    :suitableFor :ActCoding, :ActMeeting, :ActStudy ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "00:00" ;
+    :closingHour "23:59" ;
+    :rating "4.9"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
+:GreenLeafCafe a :DiningFacility ;
+    :hasName "Green Leaf Eco Café" ;
+    :hasDescription "Serene garden café serving pure vegetarian healthy bowls, sandwiches, and artisanal tea." ;
+    :locatedIn :Wagholi ;
+    :suitableFor :ActDining, :ActStudy, :ActRelax ;
+    :servesCuisine :PrefVegetarian, :PrefVegan ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "08:30" ;
+    :closingHour "21:30" ;
+    :rating "4.6"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
+:CampusBistro a :DiningFacility ;
+    :hasName "Campus Food Plaza & Bistro" ;
+    :hasDescription "Energetic campus dining center offering vegetarian and multi-cuisine meals for students on the go." ;
+    :locatedIn :JSPMCampus ;
+    :suitableFor :ActDining, :ActMeeting ;
+    :servesCuisine :PrefVegetarian, :PrefNonVeg ;
+    :hasAmbientType :PrefLively ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "07:30" ;
+    :closingHour "22:00" ;
+    :rating "4.2"^^xsd:float ;
+    :hasNoiseLevel "High" ;
+    :hasWifi false .
+
+:TechHavenCoworking a :WorkspaceFacility ;
+    :hasName "TechHaven Collaborative Hub" ;
+    :hasDescription "Professional co-working space offering private booths, meeting pods, and ergonomic setups." ;
+    :locatedIn :Hinjawadi ;
+    :suitableFor :ActCoding, :ActMeeting ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefMediumBudget ;
+    :openingHour "09:00" ;
+    :closingHour "21:00" ;
+    :rating "4.7"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
+:BawarchiSpices a :DiningFacility ;
+    :hasName "Bawarchi Pure Veg Dining" ;
+    :hasDescription "Authentic vegetarian thali restaurant famous for fresh Maharashtrian and North Indian fare." ;
+    :locatedIn :Kothrud ;
+    :suitableFor :ActDining ;
+    :servesCuisine :PrefVegetarian ;
+    :hasAmbientType :PrefLively ;
+    :hasCostLevel :PrefMediumBudget ;
+    :openingHour "11:00" ;
+    :closingHour "23:00" ;
+    :rating "4.5"^^xsd:float ;
+    :hasNoiseLevel "Moderate" ;
+    :hasWifi false .
+
+:CultFitWagholi a :FitnessFacility ;
+    :hasName "Cult.fit Wagholi (Fitness & Gym)" ;
+    :hasDescription "Premier fitness and gym center near JSPM campus featuring strength training, cardio arena, CrossFit, and group workout sessions." ;
+    :locatedIn :Wagholi ;
+    :suitableFor :ActFitness, :ActRelax ;
+    :hasAmbientType :PrefLively ;
+    :hasCostLevel :PrefMediumBudget ;
+    :openingHour "06:00" ;
+    :closingHour "22:00" ;
+    :rating "4.7"^^xsd:float ;
+    :hasNoiseLevel "Lively" ;
+    :hasWifi true .
+
+:JSPMSportsComplex a :FitnessFacility ;
+    :hasName "JSPM Campus Gymnasium & Sports Arena" ;
+    :hasDescription "Fully equipped on-campus collegiate gym offering weightlifting stations, resistance trainers, and cardio equipment. Free for students." ;
+    :locatedIn :JSPMCampus ;
+    :suitableFor :ActFitness ;
+    :hasAmbientType :PrefLively ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "06:00" ;
+    :closingHour "21:00" ;
+    :rating "4.6"^^xsd:float ;
+    :hasNoiseLevel "Moderate" ;
+    :hasWifi true .
+
+:GoldGymKothrud a :FitnessFacility ;
+    :hasName "Gold's Gym Kothrud" ;
+    :hasDescription "World-class fitness center with extensive bodybuilding equipment, cardio deck, certified personal coaches, and steam rooms." ;
+    :locatedIn :Kothrud ;
+    :suitableFor :ActFitness ;
+    :hasAmbientType :PrefLively ;
+    :hasCostLevel :PrefHighBudget ;
+    :openingHour "05:30" ;
+    :closingHour "22:30" ;
+    :rating "4.8"^^xsd:float ;
+    :hasNoiseLevel "Lively" ;
+    :hasWifi true .
+
+:JSPMHealthCenter a :MedicalFacility ;
+    :hasName "JSPM Campus Health & Wellness Center" ;
+    :hasDescription "On-campus medical clinic providing doctor consultations, first-aid, physiotherapy for posture/backpain, and emergency care. Free for students." ;
+    :locatedIn :JSPMCampus ;
+    :suitableFor :ActHealthcare ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefLowBudget ;
+    :openingHour "08:00" ;
+    :closingHour "20:00" ;
+    :rating "4.8"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
+:LifelineHospitalWagholi a :MedicalFacility ;
+    :hasName "Lifeline Multispeciality Hospital" ;
+    :hasDescription "Full-service multispeciality hospital near Wagholi campus with 24/7 emergency, orthopedics, spine care, and general medicine." ;
+    :locatedIn :Wagholi ;
+    :suitableFor :ActHealthcare ;
+    :hasAmbientType :PrefQuiet ;
+    :hasCostLevel :PrefMediumBudget ;
+    :openingHour "00:00" ;
+    :closingHour "23:59" ;
+    :rating "4.7"^^xsd:float ;
+    :hasNoiseLevel "Low" ;
+    :hasWifi true .
+
