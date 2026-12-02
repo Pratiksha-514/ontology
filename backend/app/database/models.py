@@ -11,6 +11,7 @@ class User(Base):
     username = Column(String(50), unique=True, index=True, default="StudentUser")
     full_name = Column(String(100), default="Pratiksha Mule")
     email = Column(String(100), default="pratiksha.mule@jspm.edu.in")
+    password_hash = Column(String(255), nullable=True)
     university = Column(String(100), default="JSPM University Pune")
     department = Column(String(100), default="Computer Science & Engineering")
     specialization = Column(String(100), default="AI & Data Engineering")

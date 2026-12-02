@@ -12,15 +12,27 @@ import {
   Trash2, 
   ChevronRight, 
   Mic, 
-  MicOff 
+  MicOff,
+  LogOut
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { VisualizerPanel } from './components/graph/VisualizerPanel';
 import { UserPreferencesModal } from './components/profile/UserPreferencesModal';
 import { ContextPill } from './components/chat/ContextPill';
 import { api } from './services/api';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 
 export default function App() {
+  const [authUser, setAuthUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('contextai_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [authView, setAuthView] = useState('login');
   const [messages, setMessages] = useState([]);
   const [inputQuery, setInputQuery] = useState('');
   const [graphData, setGraphData] = useState({ nodes: [], edges: [], stats: {} });
@@ -34,9 +46,39 @@ export default function App() {
   const recognitionRef = useRef(null);
 
   useEffect(() => {
-    loadData();
-    initSpeechRecognition();
-  }, []);
+    if (authUser) {
+      loadData();
+      initSpeechRecognition();
+    }
+  }, [authUser]);
+
+  const handleAuthSuccess = (userData) => {
+    localStorage.setItem('contextai_user', JSON.stringify(userData));
+    setAuthUser(userData);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('contextai_user');
+    setAuthUser(null);
+    setAuthView('login');
+  };
+
+  if (!authUser) {
+    if (authView === 'register') {
+      return (
+        <RegisterPage
+          onRegisterSuccess={handleAuthSuccess}
+          onSwitchToLogin={() => setAuthView('login')}
+        />
+      );
+    }
+    return (
+      <LoginPage
+        onLoginSuccess={handleAuthSuccess}
+        onSwitchToRegister={() => setAuthView('register')}
+      />
+    );
+  }
 
   const initSpeechRecognition = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -217,6 +259,16 @@ export default function App() {
           >
             <Settings className="h-3.5 w-3.5" />
             <span>Change My Context</span>
+          </button>
+
+          {/* Logout Button */}
+          <button
+            onClick={handleLogout}
+            title="Logout"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 text-xs font-bold flex items-center space-x-1.5 transition-all"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout</span>
           </button>
         </div>
       </header>

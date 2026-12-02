@@ -10,7 +10,73 @@ const client = axios.create({
   timeout: 30000,
 });
 
+const LOCAL_USERS_KEY = 'contextai_registered_users';
+
+function getLocalUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
 export const api = {
+  // Authentication (stored locally in browser localStorage)
+  login: async ({ username, password }) => {
+    const identifier = username.trim().toLowerCase();
+    const users = getLocalUsers();
+    const user = users.find(
+      (u) => u.username.toLowerCase() === identifier || u.email.toLowerCase() === identifier
+    );
+    if (!user || user.password !== password) {
+      const err = new Error('Invalid username/email or password.');
+      err.response = { data: { detail: 'Invalid username/email or password.' } };
+      throw err;
+    }
+    return {
+      id: user.id,
+      username: user.username,
+      full_name: user.full_name,
+      email: user.email,
+      token: 'local-' + Date.now(),
+    };
+  },
+
+  register: async ({ username, full_name, email, password }) => {
+    const cleanUsername = username.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanFullName = full_name.trim();
+    const users = getLocalUsers();
+
+    if (
+      users.some(
+        (u) => u.username.toLowerCase() === cleanUsername.toLowerCase() || u.email.toLowerCase() === cleanEmail
+      )
+    ) {
+      const err = new Error('A user with that username or email already exists.');
+      err.response = { data: { detail: 'A user with that username or email already exists.' } };
+      throw err;
+    }
+
+    const newUser = {
+      id: Date.now(),
+      username: cleanUsername,
+      full_name: cleanFullName,
+      email: cleanEmail,
+      password,
+    };
+    users.push(newUser);
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+
+    return {
+      id: newUser.id,
+      username: newUser.username,
+      full_name: newUser.full_name,
+      email: newUser.email,
+      token: 'local-' + Date.now(),
+    };
+  },
+
   // Chat & Pipeline
   sendChatMessage: async ({ message, conversation_id, user_id, override_context }) => {
     const res = await client.post('/chat', {

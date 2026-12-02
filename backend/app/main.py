@@ -7,6 +7,7 @@ from app.database.session import init_db
 from app.api.routes_chat import router as chat_router
 from app.api.routes_ontology import router as ontology_router
 from app.api.routes_profile import router as profile_router
+from app.api.routes_auth import router as auth_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -34,6 +35,7 @@ app.add_middleware(
 )
 
 # Register API Routers
+app.include_router(auth_router, prefix=settings.API_V1_STR)
 app.include_router(chat_router, prefix=settings.API_V1_STR)
 app.include_router(ontology_router, prefix=settings.API_V1_STR)
 app.include_router(profile_router, prefix=settings.API_V1_STR)
